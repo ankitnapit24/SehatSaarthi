@@ -679,7 +679,7 @@ export default function PatientDashboard() {
       )}
 
       {/* MAIN */}
-      <main className="w-full bg-[#f8fafc] px-4 sm:px-6 lg:px-12 xl:px-16 pt-24 sm:pt-28">
+      <main className="w-full bg-[#f8fafc] px-4 sm:px-5 lg:px-6 pt-24 sm:pt-28">
         {activeTab === 'dashboard' && (
           <div className="flex flex-col w-full pb-8">
             {/* Welcome Header - Distinct Greyish Clinical Health Card */}
@@ -1135,7 +1135,7 @@ export default function PatientDashboard() {
         )}
 
         {activeTab === 'profile' && (
-          <div className="py-6 animate-fadeIn max-w-4xl mx-auto">
+          <div className="py-6 animate-fadeIn w-full">
             {/* Digital ABHA Smart Card */}
             <div className="bg-gradient-to-br from-teal-950 via-slate-900 to-teal-900 text-white p-6 sm:p-8 rounded-3xl shadow-2xl border border-teal-500/40 mb-8 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1251,7 +1251,7 @@ export default function PatientDashboard() {
 
       {/* FOOTER */}
       <footer className="w-full bg-white border-t border-slate-200 mt-12">
-        <div className="w-full px-6 lg:px-12 xl:px-16 py-8">
+        <div className="w-full px-4 sm:px-5 lg:px-6 py-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="md:col-span-2 flex flex-col gap-2">
               <div className="flex items-center gap-2">

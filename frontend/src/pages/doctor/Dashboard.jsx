@@ -183,7 +183,7 @@ export default function DoctorDashboard() {
         </div>
       )}
 
-      <main className="w-full px-4 sm:px-6 lg:px-12 xl:px-16 pt-24 sm:pt-28 pb-16 max-w-7xl mx-auto">
+      <main className="w-full px-4 sm:px-5 lg:px-6 pt-24 sm:pt-28 pb-16">
         {/* Distinct Greyish Clinical Health Card Header */}
         <div className="w-full mb-8 bg-slate-200/90 p-6 sm:p-7 rounded-3xl border border-slate-300 shadow-sm relative overflow-hidden">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -621,7 +621,7 @@ export default function DoctorDashboard() {
 
       {/* FOOTER */}
       <footer className="w-full bg-white border-t border-slate-200 mt-12">
-        <div className="w-full px-6 lg:px-12 xl:px-16 py-8 max-w-7xl mx-auto">
+        <div className="w-full px-4 sm:px-5 lg:px-6 py-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="md:col-span-2 flex flex-col gap-2">
               <div className="flex items-center gap-2">

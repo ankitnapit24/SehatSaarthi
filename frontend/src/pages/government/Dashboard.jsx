@@ -337,7 +337,7 @@ export default function AdminDashboard() {
       </header>
 
       {/* MAIN CONTAINER */}
-      <main className="w-full px-4 sm:px-6 lg:px-12 xl:px-16 pt-24 sm:pt-28 pb-16 animate-fadeIn min-h-[85vh] max-w-7xl mx-auto">
+      <main className="w-full px-4 sm:px-5 lg:px-6 pt-24 sm:pt-28 pb-16 animate-fadeIn min-h-[85vh]">
         {/* Active Emergency Directive Banner */}
         {activeDirective && (
           <div className="mb-6 p-4 sm:p-5 bg-rose-50 border border-rose-300 rounded-3xl flex items-start justify-between gap-4 shadow-sm animate-fadeIn">
@@ -1221,7 +1221,7 @@ export default function AdminDashboard() {
 
       {/* FOOTER */}
       <footer className="w-full bg-white border-t border-slate-200 mt-12">
-        <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-16 py-8 max-w-7xl mx-auto">
+        <div className="w-full px-4 sm:px-5 lg:px-6 py-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="md:col-span-2 flex flex-col gap-2">
               <div className="flex items-center gap-2">

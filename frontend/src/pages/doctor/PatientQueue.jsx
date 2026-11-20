@@ -178,7 +178,7 @@ export default function PatientQueue() {
         </div>
       )}
       
-      <main className="w-full px-4 sm:px-6 lg:px-12 xl:px-16 pt-24 sm:pt-28 pb-16 max-w-7xl mx-auto">
+      <main className="w-full px-4 sm:px-5 lg:px-6 pt-24 sm:pt-28 pb-16">
         {/* Navigation Breadcrumb */}
         <div className="mb-5">
           <Link 

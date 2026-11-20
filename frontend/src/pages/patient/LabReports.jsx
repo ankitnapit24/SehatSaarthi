@@ -80,7 +80,7 @@ export default function LabReports() {
   return (
     <div className="min-h-screen bg-slate-50 selection:bg-teal-100 selection:text-teal-900">
       <PatientNavbar />
-      <main className="w-full px-4 sm:px-6 lg:px-12 xl:px-16 pt-24 sm:pt-28 pb-16 max-w-7xl mx-auto">
+      <main className="w-full px-4 sm:px-5 lg:px-6 pt-24 sm:pt-28 pb-16">
         {/* Navigation Breadcrumb */}
         <div className="mb-4">
           <Link 

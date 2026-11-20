@@ -62,7 +62,7 @@ export default function Prescriptions() {
     <div className="bg-slate-50 text-slate-900 font-sans min-h-screen selection:bg-teal-100 selection:text-teal-900">
       <DoctorNavbar />
 
-      <main className="w-full px-4 sm:px-6 lg:px-12 xl:px-16 pt-24 sm:pt-28 pb-16 max-w-7xl mx-auto">
+      <main className="w-full px-4 sm:px-5 lg:px-6 pt-24 sm:pt-28 pb-16">
         {/* Navigation Breadcrumb */}
         <div className="mb-5">
           <Link 
@@ -74,7 +74,7 @@ export default function Prescriptions() {
           </Link>
         </div>
 
-        <div className="max-w-5xl mx-auto">
+        <div className="w-full">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2 mb-1">
