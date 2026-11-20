@@ -3,35 +3,49 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
+import { ensureGoogleTranslate } from './services/googleTranslate';
 import './index.css';
 import './i18n';
 
-// Automatically suppress Google Translate banner & protect icons from being translated
+// Google Translate protection (kept very cheap).
+// The previous implementation ran a document-wide query + inline style writes on
+// EVERY DOM mutation (including style attributes), which made dashboards render
+// noticeably slower. The banner is now hidden with pure CSS in index.html, so
+// here we only tag icon nodes once per frame at most.
 if (typeof window !== 'undefined') {
-  const sanitizeDOM = () => {
-    // 1. Never let Google Translate displace the page layout by injecting top margin on body
-    if (document.body && document.body.style.top !== '0px') {
-      document.body.style.setProperty('top', '0px', 'important');
-    }
-    // 2. Kill the google banner frame if it appears
-    const bannerFrames = document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame, iframe[src*="translate.google.com"]');
-    bannerFrames.forEach(frame => {
-      frame.style.setProperty('display', 'none', 'important');
-      frame.style.setProperty('visibility', 'hidden', 'important');
-      frame.style.setProperty('height', '0px', 'important');
-    });
-    // 3. Mark all icons with notranslate so Google never translates icon text (e.g. arrow_drop_down, lock, volunteer_activism)
+  let scheduled = false;
+
+  const markIcons = () => {
+    scheduled = false;
     const icons = document.querySelectorAll('.material-symbols-outlined:not(.notranslate)');
-    icons.forEach(el => {
-      el.classList.add('notranslate');
-      el.setAttribute('translate', 'no');
-    });
+    for (let i = 0; i < icons.length; i += 1) {
+      icons[i].classList.add('notranslate');
+      icons[i].setAttribute('translate', 'no');
+    }
   };
 
-  sanitizeDOM();
-  document.addEventListener('DOMContentLoaded', sanitizeDOM);
-  const observer = new MutationObserver(sanitizeDOM);
-  observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  const schedule = () => {
+    if (scheduled) return;
+    scheduled = true;
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(markIcons);
+    else setTimeout(markIcons, 16);
+  };
+
+  window.addEventListener('DOMContentLoaded', schedule);
+  // Route changes / async renders add icons later; observe structure only
+  // (no attribute watching, no layout writes) and coalesce to one pass per frame.
+  const observer = new MutationObserver(schedule);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+
+  // Translate is a progressive enhancement: only fetch it when it is needed.
+  const savedLang = localStorage.getItem('sehatsaarthi_lang') || localStorage.getItem('aarogyanet_lang');
+  if (savedLang && savedLang !== 'en') {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => ensureGoogleTranslate(), { timeout: 4000 });
+    } else {
+      setTimeout(ensureGoogleTranslate, 1500);
+    }
+  }
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(

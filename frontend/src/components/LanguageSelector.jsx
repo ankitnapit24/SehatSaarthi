@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { applyGoogleLanguage, ensureGoogleTranslate } from '../services/googleTranslate';
 
 export const INDIAN_LANGUAGES = [
   { code: 'en', name: 'English', native: 'English', region: 'National / Official' },
@@ -76,20 +77,12 @@ export default function LanguageSelector() {
     const saved = localStorage.getItem('sehatsaarthi_lang') || localStorage.getItem('aarogyanet_lang');
     if (saved && saved !== 'en') {
       const gCode = GOOGLE_LANG_MAP[saved] || saved;
-      let tries = 0;
-      const interval = setInterval(() => {
-        tries++;
-        const select = document.querySelector('.goog-te-combo');
-        if (select) {
-          if (select.value !== gCode) {
-            select.value = gCode;
-            select.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-          clearInterval(interval);
-        } else if (tries > 20) {
-          clearInterval(interval);
-        }
-      }, 150);
+      // Loads the widget only when a translated language is actually needed.
+      let cancelled = false;
+      const timer = setTimeout(() => {
+        if (!cancelled) applyGoogleLanguage(gCode);
+      }, 400);
+      return () => { cancelled = true; clearTimeout(timer); };
     }
   }, []);
 
@@ -125,16 +118,21 @@ export default function LanguageSelector() {
     };
 
     if (!applyToCombo()) {
-      let attempts = 0;
-      const tId = setInterval(() => {
-        attempts++;
-        if (applyToCombo() || attempts > 15) {
-          clearInterval(tId);
-          if (attempts > 15) {
-            window.location.reload();
-          }
+      // Widget is loaded lazily — fetch it now (non-blocking) and apply.
+      // If it cannot be reached, the googtrans cookie above still applies
+      // the language on the next page load.
+      ensureGoogleTranslate().then(() => {
+        if (!applyToCombo()) {
+          let attempts = 0;
+          const tId = setInterval(() => {
+            attempts++;
+            if (applyToCombo() || attempts > 20) {
+              clearInterval(tId);
+              if (attempts > 20) window.location.reload();
+            }
+          }, 120);
         }
-      }, 100);
+      });
     }
 
     setIsOpen(false);
