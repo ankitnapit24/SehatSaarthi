@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }) => {
 
   const connectSocket = (userData) => {
     if (socket?.connected) return;
-    socket = io('http://localhost:5000', { transports: ['websocket', 'polling'] });
+   socket = io(import.meta.env.PROD ? 'https://sehatsaarthi-hq0a.onrender.com' : 'http://localhost:5000', { transports: ['websocket', 'polling'] });
     socket.on('connect', () => {
       socket.emit('join', userData.role);
       if (userData.role === 'patient') socket.emit('join', 'patient');

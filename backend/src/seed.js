@@ -18,7 +18,7 @@ const MaternalCheckup = require('./models/MaternalCheckup');
 async function seed() {
   const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sehatsaarthi';
   console.log('Connecting to MongoDB...');
-  await mongoose.connect(uri, { family: 4 });
+  await mongoose.connect(uri);
   console.log('Connected to MongoDB successfully!');
 
   // Read demoData.json
